@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Teste de CORS</title>
+</head>
+<body>
+    <h1>Teste de CORS</h1>
+
+    <button onclick="acessarAPI()">Acessar API</button>
+
+    <pre id="resultado"></pre>
+
+    <script>
+        async function acessarAPI() {
+            try {
+                const r = await fetch("http://localhost:8080/api/mensagem");
+                const texto = await r.text();
+                document.getElementById("resultado").innerText = texto;
+            } catch (e) {
+                console.error("Erro ao acessar API:", e);
+                document.getElementById("resultado").innerText = "ERRO (veja o console)";
+            }
+        }
+    </script>
+</body>
+</html>
